@@ -1,0 +1,17 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @region %>
+
+<% Area.all.each do |area| %>
+  <% if area.image.attached? %>
+    <%= image_tag url_for(area.image), alt: "Descrição" %>
+  <% end %>
+<% end %>
+
+
+<div>
+  <%= link_to "Edit this region", edit_region_path(@region) %> |
+  <%= link_to "Back to regions", regions_path %>
+
+  <%= button_to "Destroy this region", @region, method: :delete %>
+</div>
